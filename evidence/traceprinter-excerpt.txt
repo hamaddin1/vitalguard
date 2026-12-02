@@ -1,0 +1,43 @@
+# traceprinter rendering of evidence/vg_trace.kev (SDP 8.0 traceprinter 1.02)
+# Full rendering: 3,382 lines. Excerpt: header + first kernel events + process-name events.
+
+TRACEPRINTER version 1.02
+TRACEPARSER LIBRARY version 1.02
+ -- HEADER FILE INFORMATION -- 
+            TRACE_DATE:: Wed Dec  2 10:55:47 2026
+       TRACE_VER_MAJOR:: 2
+       TRACE_VER_MINOR:: 01
+   TRACE_LITTLE_ENDIAN:: TRUE
+        TRACE_ENCODING:: 16 byte events
+       TRACE_BOOT_DATE:: Wed Dec  2 10:55:09 2026
+  TRACE_CYCLES_PER_SEC:: 1195241405
+         TRACE_CPU_NUM:: 2
+         TRACE_SYSNAME:: QNX
+        TRACE_NODENAME:: noname
+     TRACE_SYS_RELEASE:: 8.0.0
+     TRACE_SYS_VERSION:: 2026/10/30-09:10:05EDT
+         TRACE_MACHINE:: x86pc
+  TRACE_KERNEL_VERSION:: 2.8.0
+     TRACE_SYSPAGE_LEN:: 2384
+       TRACE_FILE_NAME:: /tmp/vg2.kev
+TRACE_TRACELOGGER_ARGS:: tracelogger -s 6 -S 64k -f /tmp/vg2.kev
+ -- KERNEL EVENTS -- 
+t:0xada71c724 CPU:00 CONTROL         :TIME               msb:0x0000000a lsb(offset):0xda71c724
+t:0xada71c724 CPU:00 CONTROL         :BUFFER             sequence = 1, num_events = 1011
+
+t:0xada71c724 CPU:00 THREAD          :THRUNNING          pid:1 tid:3 
+t:0xada7258d4 CPU:01 CONTROL         :TIME               msb:0x0000000a lsb(offset):0xda7258d4
+t:0xada7258d4 CPU:01 CONTROL         :BUFFER             sequence = 1, num_events = 1011
+
+t:0xada7258d4 CPU:01 THREAD          :THRUNNING          pid:364546 tid:1 
+  [... 3,300+ event lines omitted ...]
+t:0xadaa62084 CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:253968
+                       pid:274450
+                      name:system/bin/supervisor
+t:0xadaa659cc CPU:01 PROCESS         :PROCCREATE_NAME   
+                      ppid:253968
+                       pid:286740
+                      name:system/bin/alarm_mgr
+t:0xada87d668 CPU:00 THREAD          :THRUNNING          pid:286742 tid:2 
+                       pid:286742

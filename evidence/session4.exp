@@ -1,0 +1,33 @@
+#!/usr/bin/expect -f
+# VitalGuard session 4: kernel-trace capture in guest + base64 extraction.
+set timeout 600
+log_file -a /home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/session4.log
+
+spawn qemu-system-x86_64 -machine accel=tcg -cpu max -smp 2 -m 512 \
+  -kernel /home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/ifs.bin \
+  -drive file=/home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/disk-qemu,if=ide,index=0,format=raw \
+  -serial mon:stdio -display none \
+  -netdev user,id=n0 -device e1000,netdev=n0
+
+expect "Startup complete"
+sleep 4
+send "\r"
+sleep 1
+send "echo VG4_TRACE_BEGIN\r"
+send "tracelogger -s 10 -S 1M -f /tmp/vg_trace.kev\r"
+send "echo VG4_TRACE_END\r"
+sleep 45
+send "ls -l /tmp/vg_trace.kev\r"
+send "cksum /tmp/vg_trace.kev\r"
+send "gzip -c /tmp/vg_trace.kev > /tmp/vg_trace.kev.gz\r"
+send "ls -l /tmp/vg_trace.kev.gz\r"
+send "cksum /tmp/vg_trace.kev.gz\r"
+send "echo VG4_B64_BEGIN\r"
+sleep 8
+send "base64 /tmp/vg_trace.kev.gz\r"
+send "echo VG4_B64_END\r"
+sleep 40
+send "echo VG4_DONE\r"
+sleep 3
+send "\x01x"
+expect eof

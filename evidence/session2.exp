@@ -1,0 +1,53 @@
+#!/usr/bin/expect -f
+# VitalGuard live session 2: complete vgctl ON->OFF->ON cycle (status-only,
+# plus one full pidin in the OFF phase) + tracelogger usage recon.
+set timeout 1200
+log_file -a /home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/session2.log
+
+spawn qemu-system-x86_64 -machine accel=tcg -cpu max -smp 2 -m 512 \
+  -kernel /home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/ifs.bin \
+  -drive file=/home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/disk-qemu,if=ide,index=0,format=raw \
+  -serial mon:stdio -display none \
+  -netdev user,id=n0 -device e1000,netdev=n0
+
+expect "boot self-check done"
+expect "Startup complete"
+sleep 5
+send "\r"
+sleep 2
+
+# Phase A2: hog auto-ON
+send "echo VG2_A_BEGIN\r"
+send "cat /dev/vitalguard/status\r"
+send "echo VG2_A_END\r"
+sleep 12
+
+# OFF
+send "/system/bin/vgctl load off\r"
+send "echo VG2_OFF_SENT\r"
+sleep 14
+send "echo VG2_B_BEGIN\r"
+send "cat /dev/vitalguard/status\r"
+send "pidin\r"
+send "echo VG2_B_END\r"
+sleep 35
+
+# ON again
+send "/system/bin/vgctl load on\r"
+send "echo VG2_ON_SENT\r"
+sleep 14
+send "echo VG2_C_BEGIN\r"
+send "cat /dev/vitalguard/status\r"
+send "echo VG2_C_END\r"
+sleep 12
+
+# tracelogger usage
+send "echo VG2_TRACE_USE_BEGIN\r"
+send "use tracelogger\r"
+send "echo VG2_TRACE_USE_END\r"
+sleep 10
+
+send "echo VG2_SESSION_DONE\r"
+sleep 3
+send "\x01x"
+expect eof

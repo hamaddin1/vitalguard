@@ -1,0 +1,196 @@
+spawn qemu-system-x86_64 -machine accel=tcg -cpu max -smp 2 -m 512 -kernel /home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/ifs.bin -drive file=/home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/disk-qemu,if=ide,index=0,format=raw -serial mon:stdio -display none -netdev user,id=n0 -device e1000,netdev=n0
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# ---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+if_up: tries exhausted
+ifconfig: interface vtnet0 does not exist
+no valid interfaces found
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+=== VitalGuard: starting processes ===
+[supervisor] up: name=vitalguard/supervisor prio=50 (FIFO), waiting for samples
+[supervisor] t=1s samples=0 miss=0 lat avg=0us max=0us jit=0us HR=0.0 SpO2=0.0 FLOW=0.0 alarms=0
+[sensor_sim] up: HR/FLOW every 100 ms, SpO2 every 500 ms, prio=40
+[alarm_mgr] up: resmgr /dev/vitalguard/status + alarm name=vitalguard/alarm_mgr on one dispatch, prio=45
+[load_gen] up: 2 spinner threads at prio=5, hog OFF (auto-on in 5 s, or use vgctl)
+[supervisor] t=2s samples=19 miss=0 lat avg=1428us max=2838us jit=1820us HR=72.8 SpO2=98.0 FLOW=123.8 alarms=0
+[supervisor] t=3s samples=41 miss=0 lat avg=1374us max=2838us jit=1820us HR=73.2 SpO2=97.9 FLOW=122.5 alarms=0
+[supervisor] t=4s samples=63 miss=0 lat avg=1385us max=2838us jit=1820us HR=72.4 SpO2=97.9 FLOW=121.3 alarms=0
+[supervisor] t=5s samples=85 miss=0 lat avg=1353us max=2838us jit=1820us HR=73.5 SpO2=97.9 FLOW=120.7 alarms=0
+[supervisor] t=6s samples=107 miss=0 lat avg=1365us max=2838us jit=1820us HR=74.3 SpO2=98.0 FLOW=121.5 alarms=0
+[load_gen] hog ON (auto): supervisor deadlines must hold
+[supervisor] t=7s samples=129 miss=0 lat avg=1382us max=2838us jit=1866us HR=74.2 SpO2=98.1 FLOW=121.9 alarms=0
+[supervisor] t=8s samples=151 miss=0 lat avg=1382us max=2838us jit=1866us HR=74.1 SpO2=97.9 FLOW=122.2 alarms=0
+=== VitalGuard boot self-check: ls /dev/vitalguard ===
+total 0
+-r--r--r--  1 root root 0 2026-12-02 10:42 status
+=== VitalGuard boot self-check: cat /dev/vitalguard/status ===
+VitalGuard status
+uptime_s:        8
+samples:         158
+deadline_misses: 0
+latency_ns:      min=972108 avg=1393981 max=2838591
+jitter_peak_ns:  1866483
+HR_bpm:          74.0
+SpO2_pct:        97.8
+FLOW_mL_per_h:   122.4
+alarms:          0
+last_alarm:      none 0.0
+=== VitalGuard boot self-check: pidin arg (VitalGuard processes) ===
+     pid Arguments
+       1 procnto-smp-instr -mr -d 0777 -u 0777 
+   16386 /bin/sh /proc/boot/startup.sh 
+   16387 slogger2 -U 21:21 
+   28676 pci-server --aspace-enable --config=/proc/boot/pci_server.cfg 
+   49157 devc-ser8250 -e 
+   57351 ksh ksh 
+   61446 fsevmgr 
+   65544 devb-eide cam user=20:20 blk cache=64M,auto=partition,vnode=2000,ncache=2000,commit=low 
+  131081 random -U 22:22 -s /data/var/random/rnd-seed 
+  143370 pipe -U 24:24 
+  155659 devc-pty -U 37:37 
+  159756 dumper -U 30:30 -d /data/var/dumper -M 1000 -D cores 
+  163853 io-sock -m phy -m pci -m usb -d vtnet_pci 
+  225297 dhcpcd: [manager] [ip4] [ip6] -bq -f /system/etc/dhcpcd/dhcpcd.conf -c /system/etc/dhcpcd/dhcpcd-run-hooks 
+  245774 qconn 
+  249871 mqueue 
+  253968 /bin/sh /system/etc/startup/post_startup.sh 
+  274450 /system/bin/supervisor 
+  286739 /system/bin/sensor_sim 
+  286740 /system/bin/alarm_mgr 
+  286742 /system/bin/load_gen 
+  323605 pidin arg 
+=== VitalGuard: boot self-check done ===
+
+To exit QEMU, type <ctrl>a x
+
+[?7hProcess count:25
+Startup complete
+[supervisor] t=9s samples=173 miss=0 lat avg=1376us max=2838us jit=1910us HR=72.9 SpO2=97.8 FLOW=123.2 alarms=0
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+[supervisor] t=10s samples=195 miss=0 lat avg=1376us max=2838us jit=1910us HR=73.9 SpO2=97.8 FLOW=122.8 alarms=0
+[supervisor] t=11s samples=217 miss=0 lat avg=1382us max=2838us jit=1910us HR=74.1 SpO2=97.8 FLOW=123.4 alarms=0
+[supervisor] t=12s samples=239 miss=0 lat avg=1390us max=2838us jit=1910us HR=74.0 SpO2=97.7 FLOW=122.2 alarms=0
+
+# [supervisor] t=13s samples=261 miss=0 lat avg=1425us max=2838us jit=1910us HR=72.9 SpO2=97.7 FLOW=121.9 alarms=0
+ec[supervisor] t=14s samples=283 miss=0 lat avg=1559us max=4008us jit=3080us HR=73.2 SpO2=97.7 FLOW=122.6 alarms=0
+ho VG3_USE_BEGIN
+VG3_USE_BEGIN
+# use tracelogger
+tracelogger - logs events into an event file
+
+tracelogger [-acrw] [-n num] [-k num] [-b num] [-F [0-7]] [-s seconds] [-f file] [-d1] [-P] [-R] [-M -S max_filesize]
+            [-A key=value] [-v]
+
+tracelogger - logs events into an event file - default
+            event file is /dev/shmem/tracebuffer.kev.
+
+Options:
+            -a Enable Security Class events
+            -A <key=value> Add an additional attribute setting whose key is <key>
+            and whose value is the string <value>.  Multiple -A's can be specified
+            -b <num> maximum number of dynamic buffers allocated in tracelogger
+            	( default is 64 of ~11k each )
+            -c continuous mode
+            	( default is iterations mode )
+            -d1 Launch in daemon mode
+            -D <seconds> enable a periodic flush of kernel events
+            	( default is off )
+            -E  Enable events, even when in daemon mode
+            -f <file> name of the file to store logged events
+            	( default is /dev/shmem/tracebuffer.kev )
+More (Y/n)?                         	if file is - then the logged events will be streamed to stdout
+            	if file is an existing FIFO special file created with mkfifo()
+            	or the mkfifo utility the logged events will be streamed to the FIFO
+            -F <num> Filtering
+            	( 0 - Do not set any filtering )
+            	( 1 - disable Kernel calls Class )
+            	( 2 - disable Interrupt Class )
+            	( 3 - disable Process Class )
+            	( 4 - disable Thread Class )
+            	( 5 - unused )
+            	( 6 - disable Communication Class )
+            	( 7 - disable System Class )
+            	( 8 - disable Hypervisor Class )
+            -k <num> number of buffers allocated in the kernel per CPU
+            	( default is 8 of ~16k each )
+            -M  use direct mapping mode (-S option is required)
+            -n <num> number of iterations to be logged in iterations mode
+            	( default is 32, 0 for unlimited )
+            -p <addr> physical memory address to use for kernel buffers
+            -P  Preserve the kernel buffer memory in a shared object after the run
+            -r  Launch in ring mode
+            	( default linear mode )
+More (Y/n)?                         -R  Reuse the kernel buffer memory (-P must have been previously used)
+            -s <seconds> number of seconds to log in timed base mode
+            	( 0 for unlimited duration (default). Also accepts fractions )
+            -S <size[kM]> maximum size of output file
+            -v  increase verbosity
+            -w	wide events
+            	( default is fast events )
+
+# [supervisor] t=15s samples=305 miss=0 lat avg=1804us max=5566us jit=4638us HR=73.7 SpO2=97.7 FLOW=121.7 alarms=0
+[supervisor] t=16s samples=327 miss=0 lat avg=2113us max=7238us jit=6310us HR=73.0 SpO2=97.8 FLOW=120.6 alarms=0
+[supervisor] t=17s samples=349 miss=0 lat avg=2476us max=8790us jit=7863us HR=72.3 SpO2=97.9 FLOW=119.1 alarms=0
+[supervisor] t=18s samples=371 miss=0 lat avg=2896us max=10909us jit=9981us HR=72.1 SpO2=98.0 FLOW=119.2 alarms=0
+[supervisor] t=19s samples=393 miss=0 lat avg=3365us max=13651us jit=12723us HR=71.9 SpO2=98.0 FLOW=119.6 alarms=0
+[supervisor] t=20s samples=418 miss=0 lat avg=3925us max=13695us jit=12767us HR=71.2 SpO2=98.1 FLOW=118.3 alarms=0
+[supervisor] t=21s samples=440 miss=0 lat avg=4449us max=15115us jit=14188us HR=71.5 SpO2=98.2 FLOW=118.7 alarms=0
+/system/bin/vgctl load off
+[supervisor] t=22s samples=462 miss=0 lat avg=4998us max=16599us jit=15671us HR=73.1 SpO2=98.2 FLOW=120.6 alarms=0
+[load_gen] hog OFF (vgctl)
+vgctl: load_gen hog -> OFF
+# [alarm_mgr] ALARM HR value=128.0  raise->deliver ~1771 us  (alarm #1)
+[supervisor] t=23s samples=484 miss=0 lat avg=4837us max=16599us jit=15671us HR=72.8 SpO2=98.3 FLOW=121.7 alarms=1
+[alarm_mgr] ALARM SpO2 value=88.0  raise->deliver ~156 us  (alarm #2)
+[supervisor] t=24s samples=506 miss=0 lat avg=4682us max=16599us jit=15671us HR=72.2 SpO2=88.0 FLOW=121.9 alarms=2
+/system/bin/vgctl load on
+[load_gen] hog ON (vgctl)
+vgctl: load_gen hog -> ON
+[supervisor] t=25s samples=528 miss=0 lat avg=4543us max=16599us jit=15671us HR=71.8 SpO2=98.3 FLOW=120.8 alarms=2
+# echo VG3_ON_SENT
+VG3_ON_SENT
+# [supervisor] t=26s samples=550 miss=0 lat avg=5255us max=23157us jit=22229us HR=72.5 SpO2=98.3 FLOW=121.0 alarms=2
+[supervisor] t=27s samples=572 miss=0 lat avg=5978us max=25141us jit=24213us HR=72.1 SpO2=98.3 FLOW=121.0 alarms=2
+[supervisor] t=28s samples=594 miss=0 lat avg=6702us max=26188us jit=25261us HR=71.8 SpO2=98.4 FLOW=121.6 alarms=2
+[supervisor] t=29s samples=616 miss=0 lat avg=7258us max=27816us jit=26888us HR=72.2 SpO2=98.3 FLOW=120.6 alarms=2
+cat /dev/vitalguard/status
+[supervisor] t=30s samples=638 miss=0 lat avg=7654us max=29375us jit=28447us HR=71.4 SpO2=98.2 FLOW=120.4 alarms=2
+VitalGuard status
+uptime_s:        30
+samples:         638
+deadline_misses: 0
+latency_ns:      min=927764 avg=7654745 max=29375677
+jitter_peak_ns:  28447913
+HR_bpm:          71.4
+SpO2_pct:        98.2
+FLOW_mL_per_h:   120.4
+alarms:          2
+last_alarm:      SpO2 88.0
+# echo VG3_DONE
+VG3_DONE
+# [supervisor] t=31s samples=660 miss=0 lat avg=7836us max=30702us jit=29774us HR=70.5 SpO2=98.2 FLOW=119.9 alarms=2
+[supervisor] t=32s samples=682 miss=0 lat avg=7942us max=32216us jit=31288us HR=71.2 SpO2=98.1 FLOW=120.6 alarms=2
+[supervisor] t=33s samples=704 miss=0 lat avg=8146us max=33885us jit=32957us HR=70.3 SpO2=98.3 FLOW=120.7 alarms=2
+[supervisor] t=34s samples=726 miss=0 lat avg=8371us max=39862us jit=38934us HR=70.4 SpO2=98.3 FLOW=119.6 alarms=2
+[alarm_mgr] ALARM FLOW value=0.0  raise->deliver ~187 us  (alarm #3)
+[supervisor] t=35s samples=748 miss=0 lat avg=8492us max=39862us jit=38934us HR=71.6 SpO2=98.2 FLOW=119.2 alarms=3
+[supervisor] t=36s samples=770 miss=0 lat avg=8629us max=39862us jit=38934us HR=70.7 SpO2=98.4 FLOW=119.1 alarms=3
+[supervisor] t=37s samples=792 miss=0 lat avg=8429us max=39862us jit=38934us HR=71.6 SpO2=98.5 FLOW=120.3 alarms=3
+QEMU: Terminated
+

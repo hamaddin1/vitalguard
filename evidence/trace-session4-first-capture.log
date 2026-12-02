@@ -1,0 +1,318 @@
+spawn qemu-system-x86_64 -machine accel=tcg -cpu max -smp 2 -m 512 -kernel /home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/ifs.bin -drive file=/home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/disk-qemu,if=ide,index=0,format=raw -serial mon:stdio -display none -netdev user,id=n0 -device e1000,netdev=n0
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# ---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+if_up: tries exhausted
+ifconfig: interface vtnet0 does not exist
+no valid interfaces found
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+=== VitalGuard: starting processes ===
+[supervisor] up: name=vitalguard/supervisor prio=50 (FIFO), waiting for samples
+[supervisor] t=1s samples=0 miss=0 lat avg=0us max=0us jit=0us HR=0.0 SpO2=0.0 FLOW=0.0 alarms=0
+[sensor_sim] up: HR/FLOW every 100 ms, SpO2 every 500 ms, prio=40
+[alarm_mgr] up: resmgr /dev/vitalguard/status + alarm name=vitalguard/alarm_mgr on one dispatch, prio=45
+[load_gen] up: 2 spinner threads at prio=5, hog OFF (auto-on in 5 s, or use vgctl)
+[supervisor] t=2s samples=19 miss=0 lat avg=1647us max=3502us jit=2426us HR=72.8 SpO2=98.0 FLOW=123.8 alarms=0
+[supervisor] t=3s samples=41 miss=0 lat avg=1467us max=3502us jit=2426us HR=73.2 SpO2=97.9 FLOW=122.5 alarms=0
+[supervisor] t=4s samples=63 miss=0 lat avg=1503us max=3502us jit=2426us HR=72.4 SpO2=97.9 FLOW=121.3 alarms=0
+[supervisor] t=5s samples=85 miss=0 lat avg=1472us max=3502us jit=2426us HR=73.5 SpO2=97.9 FLOW=120.7 alarms=0
+[supervisor] t=6s samples=107 miss=0 lat avg=1445us max=3502us jit=2500us HR=74.3 SpO2=98.0 FLOW=121.5 alarms=0
+[load_gen] hog ON (auto): supervisor deadlines must hold
+[supervisor] t=7s samples=129 miss=0 lat avg=1461us max=3502us jit=2500us HR=74.2 SpO2=98.1 FLOW=121.9 alarms=0
+[supervisor] t=8s samples=151 miss=0 lat avg=1470us max=3502us jit=2500us HR=74.1 SpO2=97.9 FLOW=122.2 alarms=0
+=== VitalGuard boot self-check: ls /dev/vitalguard ===
+total 0
+-r--r--r--  1 root root 0 2026-12-02 10:43 status
+=== VitalGuard boot self-check: cat /dev/vitalguard/status ===
+VitalGuard status
+uptime_s:        8
+samples:         160
+deadline_misses: 0
+latency_ns:      min=1002319 avg=1457602 max=3502571
+jitter_peak_ns:  2500252
+HR_bpm:          74.2
+SpO2_pct:        97.8
+FLOW_mL_per_h:   122.8
+alarms:          0
+last_alarm:      none 0.0
+=== VitalGuard boot self-check: pidin arg (VitalGuard processes) ===
+     pid Arguments
+       1 procnto-smp-instr -mr -d 0777 -u 0777 
+   16386 /bin/sh /proc/boot/startup.sh 
+   16387 slogger2 -U 21:21 
+   28676 pci-server --aspace-enable --config=/proc/boot/pci_server.cfg 
+   49157 devc-ser8250 -e 
+   57351 ksh ksh 
+   61446 fsevmgr 
+   65544 devb-eide cam user=20:20 blk cache=64M,auto=partition,vnode=2000,ncache=2000,commit=low 
+  131081 random -U 22:22 -s /data/var/random/rnd-seed 
+  143370 pipe -U 24:24 
+  155659 devc-pty -U 37:37 
+  159756 dumper -U 30:30 -d /data/var/dumper -M 1000 -D cores 
+  163853 io-sock -m phy -m pci -m usb -d vtnet_pci 
+  225297 dhcpcd: [manager] [ip4] [ip6] -bq -f /system/etc/dhcpcd/dhcpcd.conf -c /system/etc/dhcpcd/dhcpcd-run-hooks 
+  245774 qconn 
+  249871 mqueue 
+  253968 /bin/sh /system/etc/startup/post_startup.sh 
+  274450 /system/bin/supervisor 
+  286739 /system/bin/sensor_sim 
+  286740 /system/bin/alarm_mgr 
+  286742 /system/bin/load_gen 
+  323605 pidin arg 
+=== VitalGuard: boot self-check done ===
+
+To exit QEMU, type <ctrl>a x
+
+[?7h[supervisor] t=9s samples=171 miss=0 lat avg=1449us max=3502us jit=2501us HR=73.2 SpO2=97.8 FLOW=123.0 alarms=0
+Process count:25
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+[supervisor] t=10s samples=195 miss=0 lat avg=1652us max=22517us jit=21592us HR=73.9 SpO2=97.8 FLOW=122.8 alarms=0
+[supervisor] t=11s samples=217 miss=0 lat avg=1644us max=22517us jit=21592us HR=74.1 SpO2=97.8 FLOW=123.4 alarms=0
+[supervisor] t=12s samples=239 miss=0 lat avg=1646us max=22517us jit=21592us HR=74.0 SpO2=97.7 FLOW=122.2 alarms=0
+[supervisor] t=13s samples=261 miss=0 lat avg=1653us max=22517us jit=21592us HR=72.9 SpO2=97.7 FLOW=121.9 alarms=0
+
+# [supervisor] t=14s samples=283 miss=0 lat avg=1826us max=22517us jit=21592us HR=73.2 SpO2=97.7 FLOW=122.6 alarms=0
+echo VG4_TRACE_BEGIN
+VG4_TRACE_BEGIN
+# tracelogger -s 10 -S 1M -f /tmp/vg_trace.kev
+[supervisor] t=15s samples=305 miss=0 lat avg=1830us max=22517us jit=21592us HR=73.7 SpO2=97.7 FLOW=121.7 alarms=0
+[supervisor] t=16s samples=327 miss=0 lat avg=1833us max=22517us jit=21592us HR=73.0 SpO2=97.8 FLOW=120.6 alarms=0
+[supervisor] t=17s samples=349 miss=0 lat avg=1819us max=22517us jit=21592us HR=72.3 SpO2=97.9 FLOW=119.1 alarms=0
+[supervisor] t=18s samples=371 miss=0 lat avg=1821us max=22517us jit=21592us HR=72.1 SpO2=98.0 FLOW=119.2 alarms=0
+[supervisor] t=19s samples=393 miss=0 lat avg=1889us max=22517us jit=21592us HR=71.9 SpO2=98.0 FLOW=119.6 alarms=0
+[supervisor] t=20s samples=415 miss=0 lat avg=2086us max=22517us jit=21592us HR=71.2 SpO2=98.2 FLOW=118.2 alarms=0
+[supervisor] t=21s samples=437 miss=0 lat avg=2399us max=22517us jit=21592us HR=71.3 SpO2=98.1 FLOW=118.8 alarms=0
+[supervisor] t=22s samples=459 miss=0 lat avg=2800us max=22517us jit=21592us HR=72.8 SpO2=98.3 FLOW=120.1 alarms=0
+[alarm_mgr] ALARM HR value=128.0  raise->deliver ~1613 us  (alarm #1)
+[supervisor] t=23s samples=481 miss=0 lat avg=3301us max=22517us jit=21592us HR=72.9 SpO2=98.2 FLOW=121.3 alarms=1
+[supervisor] t=24s samples=503 miss=0 lat avg=3860us max=22517us jit=21592us HR=72.5 SpO2=98.3 FLOW=121.6 alarms=1
+[alarm_mgr] ALARM SpO2 value=88.0  raise->deliver ~167 us  (alarm #2)
+# echo VG4_TRACE_END
+VG4_TRACE_END
+# [supervisor] t=25s samples=525 miss=0 lat avg=4483us max=22517us jit=21592us HR=72.1 SpO2=98.4 FLOW=120.7 alarms=2
+[supervisor] t=26s samples=547 miss=0 lat avg=5157us max=22517us jit=21592us HR=72.2 SpO2=98.2 FLOW=121.0 alarms=2
+[supervisor] t=27s samples=569 miss=0 lat avg=5880us max=25306us jit=24381us HR=72.3 SpO2=98.2 FLOW=120.5 alarms=2
+[supervisor] t=28s samples=591 miss=0 lat avg=6399us max=28845us jit=27920us HR=71.8 SpO2=98.3 FLOW=121.6 alarms=2
+[supervisor] t=29s samples=613 miss=0 lat avg=6732us max=30460us jit=29535us HR=72.0 SpO2=98.3 FLOW=120.9 alarms=2
+[supervisor] t=30s samples=635 miss=0 lat avg=6833us max=32414us jit=31488us HR=71.5 SpO2=98.2 FLOW=120.4 alarms=2
+[supervisor] t=31s samples=657 miss=0 lat avg=7099us max=35618us jit=34692us HR=70.4 SpO2=98.1 FLOW=119.6 alarms=2
+[supervisor] t=32s samples=679 miss=0 lat avg=7291us max=38701us jit=37776us HR=71.3 SpO2=98.1 FLOW=120.6 alarms=2
+[supervisor] t=33s samples=701 miss=0 lat avg=7161us max=39053us jit=38127us HR=70.3 SpO2=98.2 FLOW=120.2 alarms=2
+[supervisor] t=34s samples=723 miss=0 lat avg=7498us max=45064us jit=44139us HR=70.3 SpO2=98.4 FLOW=120.1 alarms=2
+[alarm_mgr] ALARM FLOW value=0.0  raise->deliver ~188 us  (alarm #3)
+[supervisor] t=35s samples=745 miss=0 lat avg=8096us max=49517us jit=48591us HR=71.5 SpO2=98.2 FLOW=119.5 alarms=3
+[supervisor] t=36s samples=767 miss=0 lat avg=8443us max=49517us jit=48597us HR=70.8 SpO2=98.3 FLOW=119.1 alarms=3
+[supervisor] t=37s samples=789 miss=0 lat avg=8251us max=49517us jit=48597us HR=71.4 SpO2=98.5 FLOW=120.0 alarms=3
+[supervisor] t=38s samples=811 miss=0 lat avg=8069us max=49517us jit=48597us HR=70.9 SpO2=98.5 FLOW=121.0 alarms=3
+[supervisor] t=39s samples=833 miss=0 lat avg=8031us max=56458us jit=55538us HR=71.1 SpO2=98.5 FLOW=120.6 alarms=3
+[supervisor] t=40s samples=855 miss=0 lat avg=7875us max=56458us jit=55538us HR=70.7 SpO2=98.6 FLOW=120.9 alarms=3
+[supervisor] t=41s samples=877 miss=0 lat avg=7713us max=56458us jit=55538us HR=69.5 SpO2=98.6 FLOW=121.3 alarms=3
+[supervisor] t=42s samples=899 miss=0 lat avg=7558us max=56458us jit=55538us HR=70.0 SpO2=98.5 FLOW=121.3 alarms=3
+[supervisor] t=43s samples=921 miss=0 lat avg=7412us max=56458us jit=55538us HR=68.3 SpO2=98.4 FLOW=120.7 alarms=3
+[alarm_mgr] ALARM HR value=128.0  raise->deliver ~121 us  (alarm #4)
+[supervisor] t=44s samples=943 miss=0 lat avg=7281us max=56458us jit=55538us HR=68.5 SpO2=98.4 FLOW=119.8 alarms=4
+[supervisor] t=45s samples=968 miss=0 lat avg=7137us max=56458us jit=55538us HR=69.5 SpO2=98.6 FLOW=120.1 alarms=4
+[supervisor] t=46s samples=990 miss=0 lat avg=7011us max=56458us jit=55538us HR=69.8 SpO2=98.4 FLOW=118.8 alarms=4
+[alarm_mgr] ALARM SpO2 value=88.0  raise->deliver ~98 us  (alarm #5)
+[supervisor] t=47s samples=1012 miss=0 lat avg=6889us max=56458us jit=55538us HR=70.2 SpO2=88.0 FLOW=119.6 alarms=5
+[supervisor] t=48s samples=1034 miss=0 lat avg=6775us max=56458us jit=55538us HR=70.2 SpO2=98.4 FLOW=118.1 alarms=5
+[supervisor] t=49s samples=1056 miss=0 lat avg=6670us max=56458us jit=55538us HR=69.6 SpO2=98.4 FLOW=118.9 alarms=5
+[supervisor] t=50s samples=1078 miss=0 lat avg=6572us max=56458us jit=55538us HR=68.3 SpO2=98.5 FLOW=120.0 alarms=5
+[supervisor] t=51s samples=1100 miss=0 lat avg=6473us max=56458us jit=55538us HR=68.9 SpO2=98.4 FLOW=120.0 alarms=5
+[supervisor] t=52s samples=1122 miss=0 lat avg=6376us max=56458us jit=55538us HR=70.1 SpO2=98.3 FLOW=120.4 alarms=5
+[supervisor] t=53s samples=1144 miss=0 lat avg=6286us max=56458us jit=55538us HR=70.3 SpO2=98.4 FLOW=121.7 alarms=5
+[supervisor] t=54s samples=1166 miss=0 lat avg=6208us max=56458us jit=55538us HR=69.8 SpO2=98.5 FLOW=120.9 alarms=5
+[supervisor] t=55s samples=1188 miss=0 lat avg=6121us max=56458us jit=55538us HR=69.7 SpO2=98.7 FLOW=121.5 alarms=5
+[supervisor] t=56s samples=1210 miss=0 lat avg=6040us max=56458us jit=55538us HR=69.4 SpO2=98.8 FLOW=121.5 alarms=5
+[supervisor] t=57s samples=1232 miss=0 lat avg=5998us max=56458us jit=55538us HR=69.1 SpO2=98.6 FLOW=121.7 alarms=5
+[supervisor] t=58s samples=1254 miss=0 lat avg=6000us max=56458us jit=55538us HR=69.2 SpO2=98.5 FLOW=123.4 alarms=5
+[supervisor] t=59s samples=1276 miss=0 lat avg=6044us max=56458us jit=55538us HR=69.1 SpO2=98.5 FLOW=123.3 alarms=5
+ls -l /tmp/vg_trace.kev
+-rw-r--r--  1 root root 537316 2026-12-02 10:43 /tmp/vg_trace.kev
+# cksum /tmp/vg_trace.kev
+2960306393 537316 /tmp/vg_trace.kev
+# gzip -c /tmp/vg_trace.kev > /tmp/vg_trace.kev.gz
+[supervisor] t=60s samples=1298 miss=0 lat avg=6131us max=56458us jit=55538us HR=69.1 SpO2=98.7 FLOW=122.4 alarms=5
+# ls -l /tmp/vg_trace.kev.gz
+-rw-r--r--  1 root root 190480 2026-12-02 10:44 /tmp/vg_trace.kev.gz
+# cksum /tmp/vg_trace.kev.gz
+2527332287 190480 /tmp/vg_trace.kev.gz
+# echo VG4_B64_BEGIN
+VG4_B64_BEGIN
+# [supervisor] t=61s samples=1320 miss=0 lat avg=6262us max=56458us jit=55538us HR=69.3 SpO2=98.6 FLOW=123.4 alarms=5
+[supervisor] t=62s samples=1342 miss=0 lat avg=6430us max=56458us jit=55538us HR=68.8 SpO2=98.5 FLOW=123.5 alarms=5
+[supervisor] t=63s samples=1364 miss=0 lat avg=6634us max=56458us jit=55538us HR=68.9 SpO2=98.4 FLOW=124.6 alarms=5
+[supervisor] t=64s samples=1386 miss=0 lat avg=6876us max=56458us jit=55538us HR=68.2 SpO2=98.4 FLOW=125.2 alarms=5
+[alarm_mgr] ALARM HR value=128.0  raise->deliver ~120 us  (alarm #6)
+[supervisor] t=65s samples=1408 miss=0 lat avg=7135us max=56458us jit=55538us HR=68.2 SpO2=98.5 FLOW=126.0 alarms=6
+[supervisor] t=66s samples=1430 miss=0 lat avg=7406us max=56458us jit=55538us HR=68.2 SpO2=98.6 FLOW=126.5 alarms=6
+[supervisor] t=67s samples=1452 miss=0 lat avg=7431us max=56458us jit=55538us HR=68.4 SpO2=98.7 FLOW=124.7 alarms=6
+[alarm_mgr] ALARM FLOW value=0.0  raise->deliver ~143 us  (alarm #7)
+base64 /tmp/vg_trace.kev.gz
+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: Terminated
+

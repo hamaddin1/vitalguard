@@ -1,0 +1,314 @@
+spawn qemu-system-x86_64 -machine accel=tcg -cpu max -smp 2 -m 512 -kernel /home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/ifs.bin -drive file=/home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/disk-qemu,if=ide,index=0,format=raw -serial mon:stdio -display none -netdev user,id=n0 -device e1000,netdev=n0
+
+non UEFI or UEFI+CSM boot
+ACPI table not found (0x4746434d)
+System behaves poorly without PCID support.
+overriding mask for controller 2, vector_base 0
+---> Starting slogger2
+---> Starting PCI Services
+---> Starting fsevmgr
+---> Starting devb
+# ---> Mounting file systems
+Path=0 - Intel 82371SB
+ target=0 lun=0     Direct-Access(0) -          QEMU HARDDISK    Rev: 2.5+
+Path=1 - Intel 82371SB
+ target=0 lun=0            CD-ROM(5) - QEMU     QEMU DVD-ROM     Rev: 2.5+
+---> Mounting file systems
+---> Starting Networking
+if_up: tries exhausted
+ifconfig: interface vtnet0 does not exist
+no valid interfaces found
+---> Starting sshd
+Memory fault (core dumped) 
+---> Starting misc
+
+=== VitalGuard: starting processes ===
+[supervisor] up: name=vitalguard/supervisor prio=50 (FIFO), waiting for samples
+[supervisor] t=1s samples=0 miss=0 lat avg=0us max=0us jit=0us HR=0.0 SpO2=0.0 FLOW=0.0 alarms=0
+[sensor_sim] up: HR/FLOW every 100 ms, SpO2 every 500 ms, prio=40
+[alarm_mgr] up: resmgr /dev/vitalguard/status + alarm name=vitalguard/alarm_mgr on one dispatch, prio=45
+[load_gen] up: 2 spinner threads at prio=5, hog OFF (auto-on in 5 s, or use vgctl)
+[supervisor] t=2s samples=17 miss=0 lat avg=1081us max=2531us jit=1788us HR=72.5 SpO2=98.0 FLOW=124.0 alarms=0
+[supervisor] t=3s samples=39 miss=0 lat avg=912us max=2531us jit=2082us HR=73.4 SpO2=97.9 FLOW=122.7 alarms=0
+[supervisor] t=4s samples=61 miss=0 lat avg=909us max=2531us jit=2082us HR=72.3 SpO2=97.9 FLOW=121.8 alarms=0
+[supervisor] t=5s samples=85 miss=0 lat avg=879us max=2531us jit=2082us HR=73.5 SpO2=97.9 FLOW=120.7 alarms=0
+[supervisor] t=6s samples=107 miss=0 lat avg=866us max=2531us jit=2082us HR=74.3 SpO2=98.0 FLOW=121.5 alarms=0
+[load_gen] hog ON (auto): supervisor deadlines must hold
+[supervisor] t=7s samples=129 miss=0 lat avg=1432us max=37811us jit=37361us HR=74.2 SpO2=98.1 FLOW=121.9 alarms=0
+[supervisor] t=8s samples=151 miss=0 lat avg=1855us max=39631us jit=39196us HR=74.1 SpO2=97.9 FLOW=122.2 alarms=0
+=== VitalGuard boot self-check: ls /dev/vitalguard ===
+total 0
+-r--r--r--  1 root root 0 2026-12-02 10:38 status
+=== VitalGuard boot self-check: cat /dev/vitalguard/status ===
+VitalGuard status
+uptime_s:        8
+samples:         160
+deadline_misses: 0
+latency_ns:      min=309889 avg=1782861 max=39631271
+jitter_peak_ns:  39321382
+HR_bpm:          74.2
+SpO2_pct:        97.8
+FLOW_mL_per_h:   122.8
+alarms:          0
+last_alarm:      none 0.0
+=== VitalGuard boot self-check: pidin arg (VitalGuard processes) ===
+     pid Arguments
+       1 procnto-smp-instr -mr -d 0777 -u 0777 
+   16386 /bin/sh /proc/boot/startup.sh 
+   16387 slogger2 -U 21:21 
+   28676 pci-server --aspace-enable --config=/proc/boot/pci_server.cfg 
+   49157 devc-ser8250 -e 
+   57351 ksh ksh 
+   61446 fsevmgr 
+   65544 devb-eide cam user=20:20 blk cache=64M,auto=partition,vnode=2000,ncache=2000,commit=low 
+  131081 random -U 22:22 -s /data/var/random/rnd-seed 
+  143370 pipe -U 24:24 
+  155659 devc-pty -U 37:37 
+  159756 dumper -U 30:30 -d /data/var/dumper -M 1000 -D cores 
+  163853 io-sock -m phy -m pci -m usb -d vtnet_pci 
+  225297 dhcpcd: [manager] [ip4] [ip6] -bq -f /system/etc/dhcpcd/dhcpcd.conf -c /system/etc/dhcpcd/dhcpcd-run-hooks 
+  245774 qconn 
+  249871 mqueue 
+  253968 /bin/sh /system/etc/startup/post_startup.sh 
+  274450 /system/bin/supervisor 
+  286739 /system/bin/sensor_sim 
+  286740 /system/bin/alarm_mgr 
+  286742 /system/bin/load_gen 
+  323605 pidin arg 
+=== VitalGuard: boot self-check done ===
+
+To exit QEMU, type <ctrl>a x
+
+[?7h[supervisor] t=9s samples=173 miss=0 lat avg=1684us max=39631us jit=39321us HR=72.9 SpO2=97.8 FLOW=123.2 alarms=0
+Process count:25
+Startup complete
+QNX noname 8.0.0 2026/10/30-09:10:05EDT x86pc x86_64
+[supervisor] t=10s samples=195 miss=0 lat avg=1574us max=39631us jit=39321us HR=73.9 SpO2=97.8 FLOW=122.8 alarms=0
+[supervisor] t=11s samples=217 miss=0 lat avg=1507us max=39631us jit=39321us HR=74.1 SpO2=97.8 FLOW=123.4 alarms=0
+[supervisor] t=12s samples=239 miss=0 lat avg=1440us max=39631us jit=39321us HR=74.0 SpO2=97.7 FLOW=122.2 alarms=0
+[supervisor] t=13s samples=261 miss=0 lat avg=1752us max=48753us jit=48443us HR=72.9 SpO2=97.7 FLOW=121.9 alarms=0
+[supervisor] t=14s samples=283 miss=0 lat avg=1680us max=48753us jit=48443us HR=73.2 SpO2=97.7 FLOW=122.6 alarms=0
+
+# [supervisor] t=15s samples=305 miss=0 lat avg=1620us max=48753us jit=48443us HR=73.7 SpO2=97.7 FLOW=121.7 alarms=0
+[supervisor] t=16s samples=327 miss=0 lat avg=1632us max=48753us jit=48443us HR=73.0 SpO2=97.8 FLOW=120.6 alarms=0
+echo VG2_A_BEGIN
+VG2_A_BEGIN
+# cat /dev/vitalguard/status
+VitalGuard status
+uptime_s:        16
+samples:         332
+deadline_misses: 0
+latency_ns:      min=309889 avg=1620143 max=48753220
+jitter_peak_ns:  48443331
+HR_bpm:          72.8
+SpO2_pct:        97.9
+FLOW_mL_per_h:   120.4
+alarms:          0
+last_alarm:      none 0.0
+# echo VG2_A_END
+VG2_A_END
+# [supervisor] t=17s samples=349 miss=0 lat avg=1574us max=48753us jit=48443us HR=72.3 SpO2=97.9 FLOW=119.1 alarms=0
+[supervisor] t=18s samples=371 miss=0 lat avg=1838us max=58104us jit=57794us HR=72.1 SpO2=98.0 FLOW=119.2 alarms=0
+[supervisor] t=19s samples=393 miss=0 lat avg=1781us max=58104us jit=57794us HR=71.9 SpO2=98.0 FLOW=119.6 alarms=0
+[supervisor] t=20s samples=415 miss=0 lat avg=1727us max=58104us jit=57794us HR=71.2 SpO2=98.2 FLOW=118.2 alarms=0
+[supervisor] t=21s samples=437 miss=0 lat avg=1679us max=58104us jit=57794us HR=71.3 SpO2=98.1 FLOW=118.8 alarms=0
+[supervisor] t=22s samples=459 miss=0 lat avg=1636us max=58104us jit=57794us HR=72.8 SpO2=98.3 FLOW=120.1 alarms=0
+[alarm_mgr] ALARM HR value=128.0  raise->deliver ~1464 us  (alarm #1)
+[supervisor] t=23s samples=481 miss=0 lat avg=1605us max=58104us jit=57794us HR=72.9 SpO2=98.2 FLOW=121.3 alarms=1
+[supervisor] t=24s samples=503 miss=0 lat avg=1567us max=58104us jit=57794us HR=72.5 SpO2=98.3 FLOW=121.6 alarms=1
+[alarm_mgr] ALARM SpO2 value=88.0  raise->deliver ~147 us  (alarm #2)
+[supervisor] t=25s samples=525 miss=0 lat avg=1539us max=58104us jit=57794us HR=72.1 SpO2=98.4 FLOW=120.7 alarms=2
+[supervisor] t=26s samples=547 miss=0 lat avg=1513us max=58104us jit=57794us HR=72.2 SpO2=98.2 FLOW=121.0 alarms=2
+[supervisor] t=27s samples=569 miss=0 lat avg=1488us max=58104us jit=57794us HR=72.3 SpO2=98.2 FLOW=120.5 alarms=2
+[supervisor] t=28s samples=591 miss=0 lat avg=1466us max=58104us jit=57794us HR=71.8 SpO2=98.3 FLOW=121.6 alarms=2
+/system/bin/vgctl load off
+[load_gen] hog OFF (vgctl)
+vgctl: load_gen hog -> OFF
+# echo VG2_OFF_SENT
+VG2_OFF_SENT
+# [supervisor] t=29s samples=613 miss=0 lat avg=1439us max=58104us jit=57794us HR=72.0 SpO2=98.3 FLOW=120.9 alarms=2
+[supervisor] t=30s samples=635 miss=0 lat avg=1413us max=58104us jit=57794us HR=71.5 SpO2=98.2 FLOW=120.4 alarms=2
+[supervisor] t=31s samples=660 miss=0 lat avg=1394us max=58104us jit=57794us HR=70.5 SpO2=98.2 FLOW=119.9 alarms=2
+[supervisor] t=32s samples=682 miss=0 lat avg=1374us max=58104us jit=57794us HR=71.2 SpO2=98.1 FLOW=120.6 alarms=2
+[supervisor] t=33s samples=704 miss=0 lat avg=1355us max=58104us jit=57794us HR=70.3 SpO2=98.3 FLOW=120.7 alarms=2
+[supervisor] t=34s samples=726 miss=0 lat avg=1340us max=58104us jit=57794us HR=70.4 SpO2=98.3 FLOW=119.6 alarms=2
+[alarm_mgr] ALARM FLOW value=0.0  raise->deliver ~173 us  (alarm #3)
+[supervisor] t=35s samples=748 miss=0 lat avg=1320us max=58104us jit=57794us HR=71.6 SpO2=98.2 FLOW=119.2 alarms=3
+[supervisor] t=36s samples=770 miss=0 lat avg=1307us max=58104us jit=57794us HR=70.7 SpO2=98.4 FLOW=119.1 alarms=3
+[supervisor] t=37s samples=792 miss=0 lat avg=1290us max=58104us jit=57794us HR=71.6 SpO2=98.5 FLOW=120.3 alarms=3
+[supervisor] t=38s samples=814 miss=0 lat avg=1283us max=58104us jit=57794us HR=71.2 SpO2=98.5 FLOW=120.6 alarms=3
+[supervisor] t=39s samples=836 miss=0 lat avg=1271us max=58104us jit=57794us HR=71.2 SpO2=98.5 FLOW=120.4 alarms=3
+[supervisor] t=40s samples=858 miss=0 lat avg=1255us max=58104us jit=57794us HR=70.5 SpO2=98.6 FLOW=120.7 alarms=3
+[supervisor] t=41s samples=880 miss=0 lat avg=1243us max=58104us jit=57794us HR=69.6 SpO2=98.6 FLOW=120.9 alarms=3
+[supervisor] t=42s samples=902 miss=0 lat avg=1235us max=58104us jit=57794us HR=70.2 SpO2=98.4 FLOW=121.5 alarms=3
+echo VG2_B_BEGIN
+VG2_B_BEGIN
+# cat /dev/vitalguard/status
+VitalGuard status
+uptime_s:        42
+samples:         904
+deadline_misses: 0
+latency_ns:      min=309889 avg=1241737 max=58104883
+jitter_peak_ns:  57794994
+HR_bpm:          69.9
+SpO2_pct:        98.4
+FLOW_mL_per_h:   121.3
+alarms:          3
+last_alarm:      FLOW 0.0
+# pidin
+     pid tid name                         prio STATE          Blocked                     
+       1   1 /proc/boot/procnto-smp-instr   0f RUNNING                                    
+       1   2 /proc/boot/procnto-smp-instr   0f READY                                      
+       1   3 /proc/boot/procnto-smp-instr 255i INTR                                       
+       1   4 /proc/boot/procnto-smp-instr 255i INTR                                       
+       1   5 /proc/boot/procnto-smp-instr 254i INTR                                       
+       1   6 /proc/boot/procnto-smp-instr 254i INTR                                       
+       1   7 /proc/boot/procnto-smp-instr   1f NANOSLEEP                                  
+       1   8 /proc/boot/procnto-smp-instr  10r ???                                        
+       1   9 /proc/boot/procnto-smp-instr  10r RUNNING                                    
+       1  10 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  11 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  12 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  13 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  14 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+       1  15 /proc/boot/procnto-smp-instr  11r RECEIVE        1                           
+       1  16 /proc/boot/procnto-smp-instr  10r RECEIVE        1                           
+   16387   1 proc/boot/slogger2            10r RECEIVE        1                           
+   28676   1 proc/boot/pci-server          10r RECEIVE        1                           
+   28676   2 proc/boot/pci-server          21r RECEIVE        1                           
+   28676   3 proc/boot/pci-server          10r RECEIVE        1                           
+   49157   1 proc/boot/devc-ser8250        24r RUNNING                                    
+   49157   2 proc/boot/devc-ser8250       254i RUNNING                                    
+   49157   3 proc/boot/devc-ser8250       254i INTR                                       
+   57351   1 proc/boot/ksh                 10r SIGSUSPEND                                 
+   61446   1 proc/boot/fsevmgr             10r SIGWAITINFO                                
+   61446   2 proc/boot/fsevmgr             10r RECEIVE        1                           
+   61446   3 proc/boot/fsevmgr             10r RECEIVE        2                           
+   61446   4 proc/boot/fsevmgr             10r RECEIVE        1                           
+   65544   1 proc/boot/devb-eide           10r SIGWAITINFO                                
+   65544   2 proc/boot/devb-eide           21r RECEIVE        1                           
+   65544   3 proc/boot/devb-eide          254i INTR                                       
+   65544   4 proc/boot/devb-eide           21r RECEIVE        2                           
+   65544   5 proc/boot/devb-eide          254i INTR                                       
+   65544   6 proc/boot/devb-eide           10r RECEIVE        4                           
+   65544   7 proc/boot/devb-eide           10r RECEIVE        5                           
+   65544   8 proc/boot/devb-eide           10r RECEIVE        6                           
+   65544   9 proc/boot/devb-eide           10r RECEIVE        3                           
+   65544  10 proc/boot/devb-eide           10r RECEIVE        3                           
+   65544  11 proc/boot/devb-eide           10r RECEIVE        3                           
+   65544  12 proc/boot/devb-eide           10r RECEIVE        3                           
+   65544  13 proc/boot/devb-eide           10r RECEIVE        3                           
+   65544  14 proc/boot/devb-eide           10r RECEIVE        3                           
+   65544  15 proc/boot/devb-eide           10r RECEIVE        3                           
+   65544  16 proc/boot/devb-eide           10r RECEIVE        3                           
+  131081   1 system/bin/random             10r SIGWAITINFO                                
+  131081   2 system/bin/random             10r NANOSLEEP                                  
+  131081   3 system/bin/random             10r RECEIVE        1                           
+  131081   4 system/bin/random             10r RECEIVE        2                           
+  143370   1 system/bin/pipe               10r SIGWAITINFO                                
+  143370   2 system/bin/pipe               10r RECEIVE        1                           
+  143370   3 system/bin/pipe               10r RECEIVE        1                           
+  143370   4 system/bin/pipe               10r RECEIVE        1                           
+  143370   5 system/bin/pipe               10r RECEIVE        1                           
+  155659   1 system/bin/devc-pty           10r RECEIVE        1                           
+  159756   1 system/bin/dumper             10r RECEIVE        1                           
+  159756   2 system/bin/dumper             10r RECEIVE        2                           
+  163853   1 system/bin/io-sock            21r SIGWAITINFO                                
+  163853   2 system/bin/io-sock            21r SIGWAITINFO                                
+  163853   3 system/bin/io-sock            21r SEM            1e9769e1d8                  
+  163853   4 system/bin/io-sock            21r SEM            1e9769e0d8                  
+  163853   5 system/bin/io-sock            21r SEM            1e9769ded8                  
+  163853   6 system/bin/io-sock            21r SEM            1e9769ddd8                  
+  163853   7 system/bin/io-sock            21r SEM            1e9769dcd8                  
+  163853   8 system/bin/io-sock            21r SEM            1e9769dbd8                  
+  163853   9 system/bin/io-sock            21r SEM            1e9769dad8                  
+  163853  10 system/bin/io-sock            21r SEM            1e9769d9d8                  
+  163853  11 system/bin/io-sock            21r SEM            1e9769d8d8                  
+  163853  12 system/bin/io-sock            21r RECEIVE        3                           
+  163853  13 system/bin/io-sock            21r RECEIVE        4                           
+  163853  14 system/bin/io-sock            21r RECEIVE        5                           
+  163853  15 system/bin/io-sock            21r RECEIVE        6                           
+  163853  16 system/bin/io-sock            21r RECEIVE        7                           
+  163853  17 system/bin/io-sock            21r SEM            1e976d1ad8                  
+  163853  18 system/bin/io-sock            21r SEM            1e976d0cd8                  
+  163853  19 system/bin/io-sock            21r CONDVAR        (0x1e97530d4c)              
+  163853  20 system/bin/io-sock            21r CONDVAR        (0x1e97530dcc)              
+  163853  21 system/bin/io-sock            21r RECEIVE        8                           
+  163853  22 system/bin/io-sock            21r RECEIVE        9                           
+  163853  23 system/bin/io-sock            21r CONDVAR        (0x1e976a69cc)              
+  163853  24 system/bin/io-sock            21r RECEIVE        10                          
+  163853  25 system/bin/io-sock            21r RECEIVE        1                           
+  163853  26 system/bin/io-sock            21r RECEIVE        1                           
+  163853  27 system/bin/io-sock            21r RECEIVE        1                           
+  163853  28 system/bin/io-sock            21r RECEIVE        2                           
+  163853  29 system/bin/io-sock            21r RECEIVE        2                           
+  163853  30 system/bin/io-sock            21r SEM            1e976d05d8                  
+  163853  31 system/bin/io-sock            21r SEM            1e976d04d8                  
+  163853  32 system/bin/io-sock            21r SEM            1e976d03d8                  
+  163853  33 system/bin/io-sock            21r SEM            1e976d09d8                  
+  163853  34 system/bin/io-sock            21r RECEIVE        2                           
+  225297   1 system/bin/dhcpcd             10r SIGWAITINFO                                
+  245774   1 system/bin/qconn              10r SIGWAITINFO                                
+  245774   2 system/bin/qconn              10r RECEIVE        1                           
+  249871   1 system/bin/mqueue             10r RECEIVE        1                           
+  274450   1 system/bin/supervisor         40f RECEIVE        1                           
+  274450   2 system/bin/supervisor         50f NANOSLEEP                                  
+  286739   1 system/bin/sensor_sim         40f RECEIVE        1                           
+  286740   1 system/bin/alarm_mgr          10f RECEIVE        1                           
+  286742   1 system/bin/load_gen           10f RECEIVE        1                           
+  286742   2 system/bin/load_gen            5f NANOSLEEP                                  
+  286742   3 system/bin/load_gen            5f NANOSLEEP                                  
+  331797   1 system/bin/io-usb-otg         10r SIGWAITINFO                                
+  331797   2 system/bin/io-usb-otg         10r CONDVAR        (0x5fe96de8e0)              
+  331797   3 system/bin/io-usb-otg         10r CONDVAR        (0x5fe96df400)              
+  331797   4 system/bin/io-usb-otg         10r CONDVAR        (0x5fe96dff20)              
+  331797   5 system/bin/io-usb-otg         21r RECEIVE        1                           
+  331797   6 system/bin/io-usb-otg         10r RECEIVE        2                           
+  331797   7 system/bin/io-usb-otg         21r RECEIVE        1                           
+  389122   1 proc/boot/pidin               10r REPLY          1                           
+# echo VG2_B_END
+VG2_B_END
+# [supervisor] t=43s samples=924 miss=0 lat avg=1244us max=58104us jit=57794us HR=68.5 SpO2=98.3 FLOW=121.0 alarms=3
+[alarm_mgr] ALARM HR value=128.0  raise->deliver ~150 us  (alarm #4)
+[supervisor] t=44s samples=946 miss=0 lat avg=1232us max=58104us jit=57794us HR=68.8 SpO2=98.4 FLOW=119.6 alarms=4
+[supervisor] t=45s samples=968 miss=0 lat avg=1220us max=58104us jit=57794us HR=69.5 SpO2=98.6 FLOW=120.1 alarms=4
+[supervisor] t=46s samples=990 miss=0 lat avg=1211us max=58104us jit=57794us HR=69.8 SpO2=98.4 FLOW=118.8 alarms=4
+[alarm_mgr] ALARM SpO2 value=88.0  raise->deliver ~111 us  (alarm #5)
+[supervisor] t=47s samples=1012 miss=0 lat avg=1200us max=58104us jit=57794us HR=70.2 SpO2=88.0 FLOW=119.6 alarms=5
+[supervisor] t=48s samples=1034 miss=0 lat avg=1193us max=58104us jit=57794us HR=70.2 SpO2=98.4 FLOW=118.1 alarms=5
+[supervisor] t=49s samples=1056 miss=0 lat avg=1183us max=58104us jit=57794us HR=69.6 SpO2=98.4 FLOW=118.9 alarms=5
+[supervisor] t=50s samples=1078 miss=0 lat avg=1174us max=58104us jit=57794us HR=68.3 SpO2=98.5 FLOW=120.0 alarms=5
+[supervisor] t=51s samples=1100 miss=0 lat avg=1168us max=58104us jit=57794us HR=68.9 SpO2=98.4 FLOW=120.0 alarms=5
+[supervisor] t=52s samples=1122 miss=0 lat avg=1167us max=58104us jit=57794us HR=70.1 SpO2=98.3 FLOW=120.4 alarms=5
+[supervisor] t=53s samples=1144 miss=0 lat avg=1162us max=58104us jit=57794us HR=70.3 SpO2=98.4 FLOW=121.7 alarms=5
+[supervisor] t=54s samples=1166 miss=0 lat avg=1156us max=58104us jit=57794us HR=69.8 SpO2=98.5 FLOW=120.9 alarms=5
+[supervisor] t=55s samples=1188 miss=0 lat avg=1148us max=58104us jit=57794us HR=69.7 SpO2=98.7 FLOW=121.5 alarms=5
+[supervisor] t=56s samples=1210 miss=0 lat avg=1144us max=58104us jit=57794us HR=69.4 SpO2=98.8 FLOW=121.5 alarms=5
+[supervisor] t=57s samples=1232 miss=0 lat avg=1137us max=58104us jit=57794us HR=69.1 SpO2=98.6 FLOW=121.7 alarms=5
+[supervisor] t=58s samples=1254 miss=0 lat avg=1136us max=58104us jit=57794us HR=69.2 SpO2=98.5 FLOW=123.4 alarms=5
+[supervisor] t=59s samples=1276 miss=0 lat avg=1131us max=58104us jit=57794us HR=69.1 SpO2=98.5 FLOW=123.3 alarms=5
+[supervisor] t=60s samples=1298 miss=0 lat avg=1126us max=58104us jit=57794us HR=69.1 SpO2=98.7 FLOW=122.4 alarms=5
+[supervisor] t=61s samples=1320 miss=0 lat avg=1122us max=58104us jit=57794us HR=69.3 SpO2=98.6 FLOW=123.4 alarms=5
+[supervisor] t=62s samples=1342 miss=0 lat avg=1114us max=58104us jit=57794us HR=68.8 SpO2=98.5 FLOW=123.5 alarms=5
+[supervisor] t=63s samples=1364 miss=0 lat avg=1110us max=58104us jit=57794us HR=68.9 SpO2=98.4 FLOW=124.6 alarms=5
+[supervisor] t=64s samples=1386 miss=0 lat avg=1106us max=58104us jit=57794us HR=68.2 SpO2=98.4 FLOW=125.2 alarms=5
+[alarm_mgr] ALARM HR value=128.0  raise->deliver ~138 us  (alarm #6)
+[supervisor] t=65s samples=1408 miss=0 lat avg=1102us max=58104us jit=57794us HR=68.2 SpO2=98.5 FLOW=126.0 alarms=6
+[supervisor] t=66s samples=1430 miss=0 lat avg=1099us max=58104us jit=57794us HR=68.2 SpO2=98.6 FLOW=126.5 alarms=6
+[supervisor] t=67s samples=1452 miss=0 lat avg=1092us max=58104us jit=57794us HR=68.4 SpO2=98.7 FLOW=124.7 alarms=6
+[alarm_mgr] ALARM FLOW value=0.0  raise->deliver ~140 us  (alarm #7)
+[supervisor] t=68s samples=1474 miss=0 lat avg=1090us max=58104us jit=57794us HR=68.5 SpO2=98.5 FLOW=125.1 alarms=7
+[supervisor] t=69s samples=1496 miss=0 lat avg=1087us max=58104us jit=57794us HR=68.8 SpO2=98.5 FLOW=123.3 alarms=7
+[alarm_mgr] ALARM SpO2 value=88.0  raise->deliver ~160 us  (alarm #8)
+[supervisor] t=70s samples=1518 miss=0 lat avg=1084us max=58104us jit=57794us HR=68.8 SpO2=88.0 FLOW=122.6 alarms=8
+[supervisor] t=71s samples=1540 miss=0 lat avg=1081us max=58104us jit=57794us HR=68.6 SpO2=98.5 FLOW=122.5 alarms=8
+[supervisor] t=72s samples=1562 miss=0 lat avg=1077us max=58104us jit=57794us HR=68.4 SpO2=98.6 FLOW=122.2 alarms=8
+[supervisor] t=73s samples=1586 miss=0 lat avg=1075us max=58104us jit=57794us HR=67.6 SpO2=98.6 FLOW=122.0 alarms=8
+[supervisor] t=74s samples=1608 miss=0 lat avg=1070us max=58104us jit=57794us HR=66.7 SpO2=98.6 FLOW=122.6 alarms=8
+[supervisor] t=75s samples=1630 miss=0 lat avg=1067us max=58104us jit=57794us HR=67.0 SpO2=98.7 FLOW=121.7 alarms=8
+[supervisor] t=76s samples=1652 miss=0 lat avg=1064us max=58104us jit=57794us HR=67.2 SpO2=98.8 FLOW=122.7 alarms=8
+[supervisor] t=77s samples=1674 miss=0 lat avg=1061us max=5810/4us jit=57794us HR=67.6 SpO2=98.8 FLOW=122.3 alarms=8
+[alarm_mgr] ALARM HR value=128.0  raise->deliver ~202 us  (alarm #9)
+[alarm_mgr] ALARM SpO2 value=88.0  raise->deliver ~188436 us  (alarm #13)
+QEMU: Terminated
+

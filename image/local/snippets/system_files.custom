@@ -1,0 +1,7 @@
+# local/snippets/system_files.custom
+# VitalGuard binaries -> /system/bin on the system partition.
+[perms=555] bin/supervisor=/home/hatch/workspace/qnx-hackathon/vitalguard/bin/supervisor
+[perms=555] bin/sensor_sim=/home/hatch/workspace/qnx-hackathon/vitalguard/bin/sensor_sim
+[perms=555] bin/alarm_mgr=/home/hatch/workspace/qnx-hackathon/vitalguard/bin/alarm_mgr
+[perms=555] bin/load_gen=/home/hatch/workspace/qnx-hackathon/vitalguard/bin/load_gen
+[perms=555] bin/vgctl=/home/hatch/workspace/qnx-hackathon/vitalguard/bin/vgctl

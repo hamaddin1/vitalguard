@@ -1,0 +1,57 @@
+#!/usr/bin/expect -f
+# VitalGuard live session 1: vgctl load on/off check + tracelogger usage recon.
+# Drives the QEMU serial console; everything is logged for evidence.
+set timeout 900
+log_file -a /home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/session1.log
+
+spawn qemu-system-x86_64 -machine accel=tcg -cpu max -smp 2 -m 512 \
+  -kernel /home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/ifs.bin \
+  -drive file=/home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/disk-qemu,if=ide,index=0,format=raw \
+  -serial mon:stdio -display none \
+  -netdev user,id=n0 -device e1000,netdev=n0
+
+expect "boot self-check done"
+expect "Startup complete"
+sleep 5
+send "\r"
+sleep 2
+
+# ---- Phase A: hog auto-ON (load_gen auto-starts it ~5 s after boot) ----
+send "echo VG_A_BEGIN\r"
+send "cat /dev/vitalguard/status\r"
+send "pidin\r"
+send "echo VG_A_END\r"
+sleep 15
+
+# ---- Toggle hog OFF via vgctl ----
+send "/system/bin/vgctl load off\r"
+send "echo VG_OFF_SENT\r"
+sleep 4
+sleep 12
+send "echo VG_B_BEGIN\r"
+send "cat /dev/vitalguard/status\r"
+send "pidin\r"
+send "echo VG_B_END\r"
+sleep 15
+
+# ---- Toggle hog back ON via vgctl ----
+send "/system/bin/vgctl load on\r"
+send "echo VG_ON_SENT\r"
+sleep 4
+sleep 12
+send "echo VG_C_BEGIN\r"
+send "cat /dev/vitalguard/status\r"
+send "echo VG_C_END\r"
+sleep 15
+
+# ---- tracelogger usage recon (for session 2) ----
+send "echo VG_TRACE_USE_BEGIN\r"
+send "use tracelogger\r"
+send "echo VG_TRACE_USE_END\r"
+sleep 10
+
+send "echo VG_SESSION1_DONE\r"
+sleep 3
+# Exit QEMU: ctrl-a x
+send "\x01x"
+expect eof

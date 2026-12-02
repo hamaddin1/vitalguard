@@ -1,0 +1,30 @@
+#!/usr/bin/expect -f
+# VitalGuard session 3 (short): tracelogger usage FIRST, then vgctl OFF->ON
+# re-enable check, one status read, exit.
+set timeout 110
+log_file -a /home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/session3.log
+
+spawn qemu-system-x86_64 -machine accel=tcg -cpu max -smp 2 -m 512 \
+  -kernel /home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/ifs.bin \
+  -drive file=/home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/disk-qemu,if=ide,index=0,format=raw \
+  -serial mon:stdio -display none \
+  -netdev user,id=n0 -device e1000,netdev=n0
+
+expect "Startup complete"
+sleep 4
+send "\r"
+sleep 1
+send "echo VG3_USE_BEGIN\r"
+send "use tracelogger\r"
+send "echo VG3_USE_END\r"
+sleep 8
+send "/system/bin/vgctl load off\r"
+sleep 3
+send "/system/bin/vgctl load on\r"
+send "echo VG3_ON_SENT\r"
+sleep 5
+send "cat /dev/vitalguard/status\r"
+send "echo VG3_DONE\r"
+sleep 8
+send "\x01x"
+expect eof

@@ -1,0 +1,23 @@
+# Build outputs (rebuild with: source qnxsdp-env.sh && make)
+bin/
+
+# mkqnximage outputs and intermediate build tree (rebuild per README)
+image/output/
+
+# Scratch QEMU run copies and expect drivers (evidence logs live in evidence/)
+work/
+
+# mkqnximage-generated host key material and account files:
+# ssh host keys, the qtd keypair and the shadow file are generated
+# per-builder by mkqnximage and must never be published.
+image/local/misc_files/
+image/local/ssh-ident
+
+# Serial session logs from ad-hoc boots (curated evidence is in evidence/)
+image/serial*.log
+
+# Core dumps and editor/OS noise
+*.core
+core
+.DS_Store
+*~

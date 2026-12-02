@@ -1,0 +1,20 @@
+# local/snippets/post_start.custom
+# VitalGuard: launch the safety-supervisor processes at the end of
+# startup, then run a short boot self-check whose output lands on the
+# console (serial log under QEMU). This image is built without security
+# policies ("Security: no"), so plain shell commands are used.
+echo
+echo "=== VitalGuard: starting processes ==="
+/system/bin/supervisor &
+sleep 1
+/system/bin/sensor_sim &
+/system/bin/alarm_mgr &
+/system/bin/load_gen &
+sleep 7
+echo "=== VitalGuard boot self-check: ls /dev/vitalguard ==="
+ls -l /dev/vitalguard/
+echo "=== VitalGuard boot self-check: cat /dev/vitalguard/status ==="
+cat /dev/vitalguard/status
+echo "=== VitalGuard boot self-check: pidin arg (VitalGuard processes) ==="
+pidin arg
+echo "=== VitalGuard: boot self-check done ==="

@@ -1,0 +1,44 @@
+#!/usr/bin/expect -f
+# VitalGuard session 6 (foreground, fast): small trace + quiet base64 dump.
+# Waits use expect pattern-matching (which actively reads the pty) rather
+# than sleep, so the serial stream is drained at full speed.
+set timeout 90
+log_file -a /home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/session6.log
+
+spawn qemu-system-x86_64 -machine accel=tcg -cpu max -smp 2 -m 512 \
+  -kernel /home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/ifs.bin \
+  -drive file=/home/hatch/workspace/qnx-hackathon/vitalguard/work/run1/disk-qemu,if=ide,index=0,format=raw \
+  -serial mon:stdio -display none \
+  -netdev user,id=n0 -device e1000,netdev=n0
+
+expect "Startup complete"
+sleep 3
+send "\r"
+sleep 1
+send "tracelogger -s 6 -S 64k -f /tmp/vg2.kev\r"
+send "echo VG6_TRACE_END\r"
+set timeout 60
+expect -re "\nVG6_TRACE_END\r"
+send "ls -l /tmp/vg2.kev\r"
+send "cksum /tmp/vg2.kev\r"
+send "gzip -c /tmp/vg2.kev > /tmp/vg2.kev.gz\r"
+send "ls -l /tmp/vg2.kev.gz\r"
+send "cksum /tmp/vg2.kev.gz\r"
+send "echo VG6_PREP_END\r"
+set timeout 30
+expect -re "\nVG6_PREP_END\r"
+send "slay supervisor\r"
+send "slay sensor_sim\r"
+send "slay alarm_mgr\r"
+send "slay load_gen\r"
+send "echo VG6_QUIET\r"
+expect -re "\nVG6_QUIET\r"
+sleep 2
+send "base64 /tmp/vg2.kev.gz\r"
+send "echo VG6_B64_END\r"
+set timeout 60
+expect -re "\nVG6_B64_END\r"
+send "echo VG6_DONE\r"
+sleep 2
+send "\x01x"
+expect eof
